@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>色谱三科20题智能题库</title>
+<style>
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', 'Microsoft Yahei', sans-serif;
+}
+
+body{
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+.container{
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    padding: 40px;
+}
+
+.title{
+    font-size: 28px;
+    font-weight: 600;
+    color: #2d3748;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.subtitle{
+    text-align: center;
+    color: #718096;
+    margin-bottom: 40px;
+    font-size: 15px;
+}
+
+.search-container{
+    position: relative;
+    margin-bottom: 40px;
+}
+
+#key{
+    width: 100%;
+    padding: 16px 56px 16px 20px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: #f7fafc;
+}
+
+#key:focus{
+    outline: none;
+    border-color: #667eea;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+#searchBtn{
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+#searchBtn:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+#searchBtn:active{
+    transform: translateY(0);
+}
+
+.stats{
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.stat-item{
+    text-align: center;
+    padding: 15px 25px;
+    background: #f7fafc;
+    border-radius: 10px;
+    border-left: 4px solid #667eea;
+}
+
+.stat-number{
+    font-size: 24px;
+    font-weight: 700;
+    color: #667eea;
+}
+
+.stat-label{
+    font-size: 14px;
+    color: #718096;
+    margin-top: 4px;
+}
+
+.item{
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.item::before{
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 4px 0 0 4px;
+}
+
+.item:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    border-color: #cbd5e0;
+}
+
+.q{
+    font-weight: 600;
+    font-size: 17px;
+    margin-bottom: 12px;
+    color: #2d3748;
+    line-height: 1.5;
+}
+
+.a{
+    color: #4a5568;
+    line-height: 1.8;
+    margin-bottom: 16px;
+    padding-left: 8px;
+    border-left: 3px solid #e2e8f0;
+}
+
+.info{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 14px;
+    color: #718096;
+}
+
+.page-link{
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 4px 8px;
+    background: #ebf4ff;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.page-link:hover{
+    background: #667eea;
+    color: #ffffff;
+}
+
+.tag{
+    display: inline-block;
+    background: #f0f4ff;
+    color: #5a67d8;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.tag:hover{
+    background: #5a67d8;
+    color: #ffffff;
+}
+
+.empty{
+    text-align: center;
+    padding: 60px 20px;
+    color: #718096;
+    font-size: 16px;
+}
+
+.footer{
+    text-align: center;
+    margin-top: 40px;
+    color: #a0aec0;
+    font-size: 13px;
+}
+
+@media (max-width: 768px){
+    body{
+        padding: 20px 10px;
+    }
+    
+    .container{
+        padding: 25px 20px;
+    }
+    
+    .title{
+        font-size: 22px;
+    }
+    
+    .stats{
+        gap: 15px;
+    }
+    
+    .stat-item{
+        padding: 10px 15px;
+    }
+    
+    .item{
+        padding: 18px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="title">气相/液相/样品处理 20题智能问答题库</div>
+    <div class="subtitle">点击蓝色页码可直接跳转PDF对应章节 | 支持关键词全文检索 | 在线版</div>
+    
+    <div class="stats">
+        <div class="stat-item">
+            <div class="stat-number">20</div>
+            <div class="stat-label">总题目数</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">3</div>
+            <div class="stat-label">参考教材</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">20</div>
+            <div class="stat-label">知识点标签</div>
+        </div>
+    </div>
+    
+    <div class="search-container">
+        <input id="key" placeholder="输入关键词搜索（如分流、固相萃取、FID检测器）">
+        <button id="searchBtn">搜索</button>
+    </div>
+    
+    <div id="list"></div>
+    
+    <div class="footer">
+        色谱分析专业题库 | 适用于技能大赛与专业学习 | 化学化工学院 屈京辉
+    </div>
+</div>
+
+<script>
+// 已配置你上传的PDF在线链接，点击页码直接跳转
+const PDF_PATH={
+    "气相色谱方法及应用（刘虎威）":"https://pdfhost.io/edit?doc=a204ee45-96dd-4f21-b7f6-b70e09fd4480",
+    "高效液相色谱方法及应用（于世林）":"https://pdfhost.io/edit?doc=21afdf2f-b836-407a-a15f-18fdd1df4912",
+    "色谱分析样品处理（王立）":"https://pdfhost.io/edit?doc=c2f47d86-b5ca-49d3-b53e-a0948944fd7e"
+}
+
+const data=[
+    {"q":"气相色谱与液相色谱在流动相选择上有什么核心区别？","a":"GC载气可选种类少，主要为N₂、H₂、He，流动相对分离贡献小；HPLC流动相种类繁多，极性可调，是优化分离的关键因素。","book":"气相色谱方法及应用（刘虎威）","page":"P3","tag":["GC基础"]},
+    {"q":"GC常规定量常用四种方法分别是什么？","a":"外标法、内标法、归一化法、标准加入法。","book":"气相色谱方法及应用（刘虎威）","page":"P27","tag":["定量分析"]},
+    {"q":"分流进样中分流歧视的产生主要原因？","a":"样品各组分汽化速率不同、组分在载气扩散速度差异，导致进入色谱柱组成与原液不一致。","book":"气相色谱方法及应用（刘虎威）","page":"P89","tag":["分流进样"]},
+    {"q":"不分流进样消除溶剂拖尾常用操作是什么？","a":"采用瞬间不分流，进样延时一段时间后打开分流阀放空残留溶剂。","book":"气相色谱方法及应用（刘虎威）","page":"P91","tag":["不分流进样"]},
+    {"q":"PTV程序升温汽化进样包含哪三种操作模式？","a":"分流模式、不分流模式、溶剂消除大体积进样模式。","book":"气相色谱方法及应用（刘虎威）","page":"P97","tag":["PTV进样"]},
+    {"q":"FID检测器对哪些物质基本无响应？","a":"水、CO、CO₂、氮气、卤代硅烷等永久气体及部分无机物。","book":"气相色谱方法及应用（刘虎威）","page":"P69","tag":["FID检测器"]},
+    {"q":"冷柱上进样的突出优势是什么？","a":"无注射器与进样口歧视、避免热敏样品高温分解，适合热不稳定组分分析。","book":"气相色谱方法及应用（刘虎威）","page":"P94","tag":["冷柱上进样"]},
+    {"q":"顶空色谱分为哪两大类型？","a":"静态顶空、动态顶空（吹扫捕集）。","book":"气相色谱方法及应用（刘虎威）","page":"P133","tag":["顶空GC"]},
+    {"q":"反相高效液相色谱固定相与流动相极性特点？","a":"固定相非极性，流动相极性大，极性组分先出峰。","book":"高效液相色谱方法及应用（于世林）","page":"P42","tag":["反相HPLC"]},
+    {"q":"HPLC紫外检测器适用范围？","a":"绝大多数含共轭双键、芳环、羰基等有紫外吸收的有机化合物，无紫外吸收组分无法直接检测。","book":"高效液相色谱方法及应用（于世林）","page":"P76","tag":["UV检测器"]},
+    {"q":"正相液相色谱常用固定相种类？","a":"硅胶、氨基键合相、氰基键合相等极性填料。","book":"高效液相色谱方法及应用（于世林）","page":"P41","tag":["正相色谱"]},
+    {"q":"液相梯度洗脱定义？","a":"分离过程中连续改变流动相配比，逐步调整洗脱强度，实现宽极性组分良好分离。","book":"高效液相色谱方法及应用（于世林）","page":"P55","tag":["梯度洗脱"]},
+    {"q":"HPLC样品直接进样基本要求？","a":"待测物溶于流动相、无固体颗粒、不损伤色谱固定相。","book":"高效液相色谱方法及应用（于世林）","page":"P19","tag":["液相样品"]},
+    {"q":"反相色谱中常用甲醇、乙腈做有机相的优缺点？","a":"乙腈黏度低、紫外截止波长更低；甲醇成本更低，水溶性更好。","book":"高效液相色谱方法及应用（于世林）","page":"P52","tag":["流动相"]},
+    {"q":"索氏提取适用样品与缺点？","a":"固体中脂溶性组分提取；耗时久、溶剂用量大、易挥发污染。","book":"色谱分析样品处理（王立）","page":"P32","tag":["索氏萃取"]},
+    {"q":"固相萃取（SPE）分哪四个基础步骤？","a":"活化填料、上样、淋洗杂质、洗脱目标物。","book":"色谱分析样品处理（王立）","page":"P65","tag":["固相萃取"]},
+    {"q":"加速溶剂萃取ASE的关键条件？","a":"高温+高压，提升溶剂溶解能力，缩短萃取时间。","book":"色谱分析样品处理（王立）","page":"P120","tag":["ASE萃取"]},
+    {"q":"微波萃取依靠什么实现组分溶出？","a":"极性溶剂吸收微波快速升温升压，加速目标物从基体解离。","book":"色谱分析样品处理（王立）","page":"P135","tag":["微波萃取"]},
+    {"q":"样品脱水常用两种预处理方式？","a":"无水硫酸钠干燥、冷冻干燥。","book":"色谱分析样品处理（王立）","page":"P22","tag":["样品干燥"]},
+    {"q":"衍生化预处理的目的？","a":"将难挥发、无紫外吸收待测物转化为适配GC/HPLC的衍生物。","book":"色谱分析样品处理（王立）","page":"P188","tag":["衍生化"]}
+]
+
+const list=document.getElementById('list');
+const input=document.getElementById('key');
+const btn=document.getElementById('searchBtn');
+
+// 渲染函数（已适配PDFHost页码跳转）
+function render(arr){
+    list.innerHTML=''
+    if(arr.length===0){
+        list.innerHTML='<div class="empty">未检索到相关题目，请尝试其他关键词</div>';
+        return
+    }
+    arr.forEach(item=>{
+        let pagenum=item.page.replace('P','');
+        // PDFHost平台页码跳转格式
+        let pdfUrl = `${PDF_PATH[item.book]}#page=${pagenum}`; 
+        let link=`<a class="page-link" href="${pdfUrl}" target="_blank">${item.page}</a>`
+        let tags=item.tag.map(t=>`<span class="tag">${t}</span>`).join('')
+        let html=`
+<div class="item">
+    <div class="q">【问题】${item.q}</div>
+    <div class="a">【答案】${item.a}</div>
+    <div class="info">
+        <span>【出处】${item.book} ${link}</span>
+        <span>${tags}</span>
+    </div>
+</div>`
+        list.innerHTML+=html
+    })
+}
+
+// 初始渲染
+render(data)
+
+// 搜索功能
+btn.onclick=()=>{
+    let kw=input.value.toLowerCase().trim()
+    if(kw===''){
+        render(data)
+        return
+    }
+    let res=data.filter(i=>
+        i.q.toLowerCase().includes(kw)||
+        i.a.toLowerCase().includes(kw)||
+        i.tag.join('').toLowerCase().includes(kw)
+    )
+    render(res)
+}
+
+// 回车搜索
+input.onkeydown=e=>{
+    if(e.key==='Enter'){
+        btn.click()
+    }
+}
+</script>
+</body>
+</html>
